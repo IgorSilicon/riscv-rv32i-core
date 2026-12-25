@@ -5,24 +5,28 @@
 TOP_CORE   := rv_core
 TOP_TB     := tb_rv_core
 
-RTL_SRCS   := rv_pkg.sv \
-              rv_pc.sv \
-              rv_if_stage.sv \
-              rv_decoder.sv \
-              rv_imm_gen.sv \
-              rv_regfile.sv \
-              rv_id_stage.sv \
-              rv_alu.sv \
-              rv_branch.sv \
-              rv_ex_stage.sv \
-              rv_lsu.sv \
-              rv_csr.sv \
-              rv_mem_stage.sv \
-              rv_wb_stage.sv \
-              rv_hazard.sv \
-              rv_core.sv
+RTL_DIR    := rtl
+TB_DIR     := tb
+TEST_DIR   := tests
 
-TB_SRCS    := tb_rv_core.sv
+RTL_SRCS   := $(RTL_DIR)/rv_pkg.sv \
+              $(RTL_DIR)/rv_pc.sv \
+              $(RTL_DIR)/rv_if_stage.sv \
+              $(RTL_DIR)/rv_decoder.sv \
+              $(RTL_DIR)/rv_imm_gen.sv \
+              $(RTL_DIR)/rv_regfile.sv \
+              $(RTL_DIR)/rv_id_stage.sv \
+              $(RTL_DIR)/rv_alu.sv \
+              $(RTL_DIR)/rv_branch.sv \
+              $(RTL_DIR)/rv_ex_stage.sv \
+              $(RTL_DIR)/rv_lsu.sv \
+              $(RTL_DIR)/rv_csr.sv \
+              $(RTL_DIR)/rv_mem_stage.sv \
+              $(RTL_DIR)/rv_wb_stage.sv \
+              $(RTL_DIR)/rv_hazard.sv \
+              $(RTL_DIR)/rv_core.sv
+
+TB_SRCS    := $(TB_DIR)/tb_rv_core.sv
 
 VERILATOR  := verilator
 OBJCOPY    := riscv64-elf-objcopy
@@ -41,7 +45,7 @@ UI_ELFS    := $(filter-out %.dump %.d %ma_data, $(wildcard $(ISA_DIR)/rv32ui-p-*
 MI_ELFS    := $(filter-out %.dump %.d %breakpoint, $(wildcard $(ISA_DIR)/rv32mi-p-*))
 TEST_ELFS  := $(UI_ELFS) $(MI_ELFS)
 
-.PHONY: all build test lint synth clean
+.PHONY: all build test lint synth clean irq
 
 all: test
 
@@ -88,8 +92,9 @@ synth:
 clean:
 	rm -rf obj_dir $(HEX_DIR) $(SYNTH_V)
 
+# 6. Run custom vectored interrupt & priority test
 irq: build
 	@mkdir -p $(HEX_DIR)
-	riscv64-elf-gcc -march=rv32i_zicsr -mabi=ilp32 -nostdlib -Ttext=0x80000000 irq_test.S -o $(HEX_DIR)/irq_test.elf
+	riscv64-elf-gcc -march=rv32i_zicsr -mabi=ilp32 -nostdlib -Ttext=0x80000000 $(TEST_DIR)/irq_test.S -o $(HEX_DIR)/irq_test.elf
 	$(OBJCOPY) -O verilog --change-addresses=-0x80000000 $(HEX_DIR)/irq_test.elf $(HEX_DIR)/irq_test.hex
 	$(SIM_BIN) +HEX="$(HEX_DIR)/irq_test.hex" +TOHOST=80001000

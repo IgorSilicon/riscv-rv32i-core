@@ -48,27 +48,10 @@ A clean, fully synthesizable 32-bit RISC-V processor core written in SystemVeril
 
 ## Repository Structure
 
-| File | Description |
-| :--- | :--- |
-| `rv_pkg.sv` | Shared opcodes, `funct3`/`funct7` encodings, enums, CSR addresses, and pipeline structs |
-| `rv_pc.sv` | Program Counter register with stall, redirect, and alignment check |
-| `rv_if_stage.sv` | Instruction Fetch stage and `IF/ID` pipeline register |
-| `rv_decoder.sv` | Combinational RV32I + Zicsr instruction decoder |
-| `rv_imm_gen.sv` | Sign-extended immediate generator (`I`, `S`, `B`, `U`, `J` formats) |
-| `rv_regfile.sv` | 32 x 32-bit integer register file (`x0` hardwired to zero) |
-| `rv_id_stage.sv` | Instruction Decode stage, `WB -> ID` bypass, and decode exception handling |
-| `rv_alu.sv` | 32-bit Arithmetic Logic Unit |
-| `rv_branch.sv` | Signed and unsigned branch condition evaluator |
-| `rv_ex_stage.sv` | Execute stage, forwarding muxes, target calculation, and `EX/MEM` register |
-| `rv_lsu.sv` | Load/Store Unit with alignment checks, byte strobes, and sign extension |
-| `rv_csr.sv` | Machine-mode CSR file, 64-bit counters, interrupt controller, and `mtvec` logic |
-| `rv_mem_stage.sv` | Memory stage, precise trap commit point, and `MEM/WB` register |
-| `rv_wb_stage.sv` | Writeback mux and retired instruction counter pulse (`minstret`) |
-| `rv_hazard.sv` | Forwarding, load-use/CSR stall, and branch/trap flush control unit |
-| `rv_core.sv` | Top-level processor core integrating all stages |
-| `tb_rv_core.sv` | Self-checking Verilator testbench with 128 KB RAM, HTIF `tohost`, and MMIO IRQ control |
-| `irq_test.S` | Assembly test for vectored interrupts, `mstatus.MIE` masking, priority, and `MRET` |
-| `Makefile` | Build, test, lint, and synthesis automation |
+- **`rtl/`** — Synthesizable SystemVerilog RTL modules (`rv_pkg.sv` through `rv_core.sv`).
+- **`tb/`** — Self-checking Verilator testbench (`tb_rv_core.sv`).
+- **`tests/`** — Custom assembly verification programs (`irq_test.S`).
+- **`Makefile`** — Automation for simulation (`test`, `irq`), linting (`lint`), and Yosys synthesis (`synth`).
 
 ---
 
