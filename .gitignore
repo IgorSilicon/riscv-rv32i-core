@@ -1,0 +1,16 @@
+# Build & simulation artifacts
+obj_dir/
+hex_tests/
+*.vcd
+*.fst
+*.log
+
+# Synthesis temporary output
+rv_core_synth.v
+
+# External test suite (cloned separately)
+riscv-tests/
+
+# macOS & editor files
+.DS_Store
+.vscode/
