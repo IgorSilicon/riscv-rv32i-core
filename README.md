@@ -89,7 +89,7 @@ brew install verilator riscv64-elf-gcc yosys sv2v
 
 ### 1. Clone Official `riscv-tests` (for ISA regression)
 ```bash
-git clone --recursive https://github.com
+git clone --recursive https://github.com/riscv-software-src/riscv-tests.git
 make -C riscv-tests/isa RISCV_PREFIX=riscv64-elf- XLEN=32 rv32ui rv32mi
 ```
 *(Note: If `rv32ui-v-*` virtual-memory tests fail due to bare-metal headers, build the physical-mode targets directly: `make -C riscv-tests/isa RISCV_PREFIX=riscv64-elf- XLEN=32 $(grep -o 'rv32[um]i-p-[a-z0-9_]*' riscv-tests/isa/Makefile | sort -u)`.)*
